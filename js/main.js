@@ -1,51 +1,89 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const grid = document.querySelector(".gallery-grid");
   const filters = document.querySelectorAll("[data-filter]");
-  const lightbox = document.querySelector(".lightbox");
-  const lightboxImg = document.querySelector(".lightbox img");
-  const lightboxCaption = document.querySelector(".lightbox-caption");
+  const dialog = document.querySelector(".lightbox");
+  const image = dialog.querySelector(".lightbox-image");
+  const title = dialog.querySelector("h2");
+  const caption = dialog.querySelector(".lightbox-caption");
+  const contact = dialog.querySelector(".lightbox-contact");
+  const close = dialog.querySelector(".lightbox-close");
+  const email = document.querySelector("#gallery-email").getAttribute("href");
+  let opener = null;
 
-  function renderGallery(category="all") {
-    grid.innerHTML = "";
-    artworks
-      .filter(a => category === "all" || a.category === category)
-      .forEach(art => {
-        const card = document.createElement("article");
-        card.className = "art-card";
-        card.innerHTML = `
-          <div class="art-thumb">
-            <img src="gallery/${art.file}" alt="${art.title}">
-          </div>
-          <div class="art-info">
-            <h3>${art.title}</h3>
-            <p class="art-category">${art.category}</p>
-            <p class="art-desc">${art.description}</p>
-          </div>
-        `;
-        card.querySelector("img").addEventListener("click", () => {
-          lightbox.classList.add("open");
-          lightboxImg.src = "gallery/" + art.file;
-          lightboxImg.alt = art.title;
-          lightboxCaption.textContent = art.title + " — " + art.description;
-        });
-        grid.appendChild(card);
-      });
+  function inquiry(art) {
+    const subject = "Disponibilité du tableau : " + art.title;
+    const message = "Bonjour,\r\n\r\nLe tableau « " + art.title + " » est-il disponible ?\r\n\r\nMerci.";
+    return email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(message);
   }
 
-  filters.forEach(btn => {
-    btn.addEventListener("click", () => {
-      filters.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderGallery(btn.dataset.filter);
+  function showArtwork(art, trigger) {
+    opener = trigger;
+    title.textContent = art.title;
+    caption.textContent = art.description;
+    contact.href = inquiry(art);
+    // The full-size photograph is only requested when its enlargement opens.
+    image.alt = art.title;
+    image.src = "gallery/" + art.file;
+    dialog.showModal();
+    close.focus();
+  }
+
+  function textElement(tag, value, className) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = value;
+    return element;
+  }
+
+  function renderGallery(category = "all") {
+    const fragment = document.createDocumentFragment();
+    artworks.filter(art => category === "all" || art.category === category).forEach(art => {
+      const card = document.createElement("article");
+      card.className = "art-card";
+      const thumb = document.createElement("button");
+      thumb.type = "button";
+      thumb.className = "art-thumb";
+      thumb.setAttribute("aria-label", "Agrandir " + art.title);
+      const photo = document.createElement("img");
+      photo.alt = "";
+      photo.loading = "lazy";
+      photo.decoding = "async";
+      photo.src = "gallery/thumbs/" + art.file.replace(/\.jpg$/i, ".webp");
+      thumb.append(photo);
+      thumb.addEventListener("click", () => showArtwork(art, thumb));
+
+      const info = document.createElement("div");
+      info.className = "art-info";
+      const link = textElement("a", "Demander la disponibilité", "art-contact");
+      link.href = inquiry(art);
+      link.setAttribute("aria-label", "Demander la disponibilité de " + art.title);
+      info.append(textElement("h3", art.title), textElement("p", art.category, "art-category"),
+        textElement("p", art.description, "art-desc"), link);
+      card.append(thumb, info);
+      fragment.append(card);
     });
-  });
+    grid.replaceChildren(fragment);
+    filters.forEach(button => {
+      const selected = button.dataset.filter === category;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+  }
 
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox || e.target.classList.contains("lightbox-close")) {
-      lightbox.classList.remove("open");
-    }
+  const featured = document.querySelector("[data-art-file]");
+  const featureArt = artworks.find(art => art.file === featured.dataset.artFile);
+  if (featureArt) featured.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    showArtwork(featureArt, featured);
   });
-
+  filters.forEach(button => button.addEventListener("click", () => renderGallery(button.dataset.filter)));
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => {
+    image.removeAttribute("src");
+    if (opener?.isConnected) opener.focus({preventScroll: true});
+    opener = null;
+  });
   renderGallery();
 });
