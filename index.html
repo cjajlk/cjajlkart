@@ -1,107 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>CJAJLKART — Galerie Nocturne</title>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="css/style.css?v=galerie1">
+  <meta name="description" content="CJAJLK Art : galerie de peintures originales à l’acrylique. Mers, paysages et abstractions. Contactez l’artiste au sujet d’un tableau.">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>CJAJLK Art · Galerie de peintures originales</title>
+  <link rel="icon" href="images/logo.png">
+  <link rel="stylesheet" href="css/style.css?v=atelier1">
+  <script defer src="js/gallery-data.js"></script>
+  <script defer src="js/main.js?v=atelier1"></script>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <img src="images/logo.png" alt="Logo CJAJLKART">
-        <div>
-          <div class="brand-title">CJAJLKART</div>
-          <div style="font-size:0.78rem;color:#9fa3d1;">Artiste & illustrateur — Univers nocturne</div>
-        </div>
-      </div>
-      <nav>
-        <a href="#galerie">Galerie</a>
-        <a href="#a-propos">À propos</a>
-        <a href="#contact">Contact</a>
+  <a class="skip" href="#galerie">Aller à la galerie</a>
+  <header id="haut">
+    <div class="wrap masthead">
+      <a class="wordmark" href="#haut" aria-label="CJAJLK Art, accueil"><span>CJAJLK</span> ART<span class="brand-dot" aria-hidden="true">.</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#galerie">Galerie</a><a href="#a-propos">L’artiste</a><a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
-
   <main>
-    <section class="hero">
-      <div class="hero-text">
-        <h1>Galerie nocturne de CJAJLKART</h1>
-        <p>Peintures originales à l’acrylique : mers nocturnes, paysages et abstractions.</p>
-        <p><a class="gallery-link" href="#galerie">Voir les tableaux</a></p>
-        <div class="hero-tags">
-          <span class="tag">Mer &amp; ciel</span>
-          <span class="tag">Paysages</span>
-          <span class="tag">Abstrait</span>
-          <span class="tag">Univers nocturne</span>
-        </div>
-        <p style="font-size:0.85rem;color:#9fa3d1;">Les œuvres présentées ici sont réalisées à la main, à l'acrylique, sur toile. Certaines sont disponibles à la vente sur demande.</p>
+    <section class="wrap hero" aria-labelledby="titre">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="rule"></span> Acrylique sur toile · Œuvres originales</p>
+        <h1 id="titre">Galerie<br><em>nocturne.</em></h1>
+        <p class="intro">La lumière sur la mer, le silence d’un paysage, l’énergie d’une abstraction. Explorez les toiles originales de CJAJLK Art.</p>
+        <a class="button" href="#galerie">Voir les œuvres <svg aria-hidden="true" width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><path d="m3 3 6 6M4 9h5V4"/></svg></a>
       </div>
-      <figure class="hero-card hero-art">
+      <figure class="hero-art">
         <a class="hero-art-trigger" href="gallery/silence.jpg" data-art-file="silence.jpg" aria-label="Agrandir Silence Bleu">
-          <img src="gallery/thumbs/silence.webp" alt="Silence Bleu, peinture de CJAJLKART" fetchpriority="high" decoding="async">
+          <img src="gallery/thumbs/silence.webp" alt="Silence Bleu, peinture de CJAJLK Art" fetchpriority="high" decoding="async">
         </a>
-        <figcaption><strong>Silence Bleu</strong><span> · Acrylique sur toile</span></figcaption>
+        <figcaption><span class="eyebrow">À la une</span><strong>Silence Bleu</strong><span>Acrylique sur toile</span></figcaption>
       </figure>
     </section>
-
-    <section id="galerie">
-      <h2 class="section-title">Galerie d'œuvres</h2>
-      <p class="section-sub">Parcourez les tableaux par thème. Sélectionnez un tableau pour l’agrandir.</p>
-
-      <div class="gallery-filters">
-        <button class="filter-btn active" data-filter="all">Tout</button>
-        <button class="filter-btn" data-filter="Mer &amp; Ciel">Mer &amp; Ciel</button>
-        <button class="filter-btn" data-filter="Paysage">Paysages</button>
-        <button class="filter-btn" data-filter="Animaux">Animaux</button>
-        <button class="filter-btn" data-filter="Abstrait">Abstrait</button>
-      </div>
-
-      <div class="gallery-grid"></div>
-    </section>
-
-    <section class="support-nocturne">
-  <h2>Soutenir le Projet Nocturne</h2>
-  <p>
-    Les œuvres présentées ici font partie de mon univers créatif.<br>
-    Les fonds récoltés grâce aux ventes servent à faire évoluer le
-    <strong>Projet Nocturne</strong> : développement artistique, création de
-    nouvelles œuvres, amélioration du site et des projets associés —
-    peinture, écriture et jeu.
-  </p>
-  <p class="support-note">
-    En soutenant une œuvre, vous participez directement à cette aventure créative.
-  </p>
-</section>
-
-
-    <section id="a-propos" class="split-two">
-      <div class="panel">
-        <h2 class="section-title">À propos de CJAJLKART</h2>
-        <blockquote>«&nbsp;Silence, les tableaux doivent parler d’eux-mêmes et inspirer les visiteurs.&nbsp;»</blockquote>
-        <p>Artiste autodidacte, CJAJLKART a commencé par la peinture traditionnelle avant d’explorer des univers liés au jeu vidéo, à l’illustration et à la narration visuelle.
-Son travail mêle souvent la mer, le ciel et des atmosphères nocturnes, entre silence et contemplation. </p>
-        <p>Chaque toile est pour lui une manière de poser des émotions discrètes &nbsp;: la solitude d’un bateau au crépuscule, la puissance d’une vague, la douceur d’un chat face au soleil ou encore l’énergie brute d’une abstraction rouge et bleue.</p>
-      </div>
-      <div class="panel">
-        <h2 class="section-title">Note sur les originaux</h2>
-        <p>Les tableaux présentés sont des œuvres originales, peintes à l’acrylique sur toile. Les supports ne sont pas vendus encadrés par défaut&nbsp;: les cadres visibles sur certaines images sont des mises en situation numériques destinées à aider à se projeter.</p>
-        <p>Pour toute demande d’achat, de commande personnalisée ou d’exposition, un échange direct est privilégié afin d’ajuster le format, le prix et les conditions de remise.</p>
+    <section id="galerie" class="gallery-section" aria-labelledby="titre-galerie">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">01 / Collection</p><h2 id="titre-galerie">Les œuvres</h2></div>
+          <p>Choisissez un univers, puis ouvrez une toile pour la regarder en grand.</p>
+        </div>
+        <div class="gallery-toolbar">
+          <div class="gallery-filters" role="group" aria-label="Filtrer les œuvres">
+            <button type="button" class="filter-btn" data-filter="all">Toutes</button>
+            <button type="button" class="filter-btn" data-filter="Mer &amp; Ciel">Mer &amp; ciel</button>
+            <button type="button" class="filter-btn" data-filter="Paysage">Paysages</button>
+            <button type="button" class="filter-btn" data-filter="Animaux">Animaux</button>
+            <button type="button" class="filter-btn" data-filter="Abstrait">Abstrait</button>
+          </div>
+          <p class="gallery-count" role="status"></p>
+        </div>
+        <div class="gallery-grid"></div>
+        <noscript><p>Activez JavaScript pour parcourir la collection. <a href="gallery/silence.jpg">Voir Silence Bleu</a>.</p></noscript>
       </div>
     </section>
-
-    <section id="contact" class="split-two">
-      <div class="panel">
-        <h2 class="section-title">Contact &amp; demandes</h2>
-        <p>Pour connaître la disponibilité d’une œuvre, discuter d’un prix ou imaginer un tableau sur mesure, vous pouvez contacter directement l’artiste&nbsp;:</p>
-        <p><strong>Email :</strong> <a class="art-contact" id="gallery-email" href="mailto:test2attrape@gmail.com">test2attrape@gmail.com</a></p>
-        <p style="font-size:0.8rem;">Merci de préciser le titre du tableau qui vous intéresse (ou une capture d’écran) afin de faciliter l’échange.</p>
+    <section id="a-propos" class="wrap editorial" aria-labelledby="titre-atelier">
+      <div><p class="eyebrow">02 / L’atelier</p><h2 id="titre-atelier">Laisser parler<br>les toiles.</h2></div>
+      <div>
+        <p>CJAJLK Art est un artiste autodidacte. Son travail à l’acrylique mêle la mer, le ciel et les atmosphères nocturnes, entre silence et contemplation.</p>
+        <p>Les œuvres sont réalisées à la main. Les cadres visibles sur certaines photos sont des mises en situation numériques ; ils ne sont pas inclus par défaut.</p>
+        <p>Les ventes contribuent au Projet Nocturne et à ses créations : peinture, écriture et jeu.</p>
       </div>
-      <div class="panel">
-        <h2 class="section-title">Fourchette de prix</h2>
-        <p>Les prix varient selon le format, le temps de réalisation et la complexité du sujet. À titre indicatif, une toile peut commencer autour de <strong>20&nbsp;€</strong> pour les petits formats, avec un ajustement possible pour les pièces plus grandes ou plus détaillées.</p>
-        <p>Aucun paiement en ligne n’est proposé pour l’instant&nbsp;: tout se fait par échange direct afin de respecter le rythme de l’artiste et de chaque acheteur.</p>
+    </section>
+    <section id="contact" class="contact-section" aria-labelledby="titre-contact">
+      <div class="wrap editorial">
+        <div><p class="eyebrow">03 / Contact</p><h2 id="titre-contact">Une toile vous a marqué&nbsp;?</h2></div>
+        <div>
+          <p>Pour vérifier la disponibilité d’un tableau, connaître son prix ou parler d’une commande, écrivez à l’artiste en précisant le titre de l’œuvre.</p>
+          <p class="contact-note">Prix sur demande, selon le format et la toile. Aucun paiement en ligne.</p>
+          <a class="button" id="gallery-email" href="mailto:test2attrape@gmail.com">Écrire à l’artiste <svg aria-hidden="true" width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
       </div>
     </section>
   </main>
@@ -109,32 +79,17 @@ Son travail mêle souvent la mer, le ciel et des atmosphères nocturnes, entre s
   <dialog class="lightbox" aria-labelledby="art-lightbox-title">
     <div class="lightbox-inner">
       <div class="lightbox-top">
-        <h2 id="art-lightbox-title"></h2>
-        <button type="button" class="lightbox-close" autofocus>Fermer</button>
+        <div><p class="eyebrow lightbox-category"></p><h2 id="art-lightbox-title"></h2></div>
+        <button type="button" class="lightbox-close" autofocus>Fermer <span aria-hidden="true">×</span></button>
       </div>
-      <img class="lightbox-image" alt="">
+      <div class="lightbox-media"><img class="lightbox-image" alt=""></div>
       <div class="lightbox-caption"></div>
-      <a class="art-contact lightbox-contact">Demander la disponibilité</a>
+      <div class="lightbox-actions">
+        <a class="art-contact lightbox-contact">Demander la disponibilité <svg aria-hidden="true" width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        <a class="lightbox-original" target="_blank" rel="noopener">Ouvrir l’original <svg aria-hidden="true" width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+      </div>
     </div>
   </dialog>
-
-  <footer class="site-footer">
-  <p class="footer-text">
-    🎮 Envie de mouvement ?
-    <a href="https://cjajlk.github.io/cjajlkGames-V2-test/v2/" class="footer-link">
-      Découvrir CJAJLK Games
-    </a>
-  </p>
-</footer>
-
-  <footer>
-    © 2025 CJAJLKART — Site et univers visuel développés avec l’aide d’un compagnon IA.
-  </footer>
-
-  <script src="js/gallery-data.js"></script>
-  <script src="js/main.js?v=galerie1"></script>
-
-  
-
+  <footer class="wrap site-footer"><span>© CJAJLK Art</span><a href="https://cjajlk.github.io/cjajlkGames-V2-test/v2/">Découvrir CJAJLK Games</a></footer>
 </body>
 </html>

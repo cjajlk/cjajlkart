@@ -3,6 +3,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const filters = document.querySelectorAll("[data-filter]");
   const dialog = document.querySelector(".lightbox");
   const image = dialog.querySelector(".lightbox-image");
+  const counter = document.querySelector(".gallery-count");
+  const original = dialog.querySelector(".lightbox-original");
+  const categoryLabel = dialog.querySelector(".lightbox-category");
   const title = dialog.querySelector("h2");
   const caption = dialog.querySelector(".lightbox-caption");
   const contact = dialog.querySelector(".lightbox-contact");
@@ -19,11 +22,13 @@ document.addEventListener("DOMContentLoaded", () => {
   function showArtwork(art, trigger) {
     opener = trigger;
     title.textContent = art.title;
+    categoryLabel.textContent = art.category;
     caption.textContent = art.description;
     contact.href = inquiry(art);
     // The full-size photograph is only requested when its enlargement opens.
     image.alt = art.title;
-    image.src = "gallery/" + art.file;
+    original.href = "gallery/" + art.file;
+    image.src = original.href;
     dialog.showModal();
     close.focus();
   }
@@ -37,7 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function renderGallery(category = "all") {
     const fragment = document.createDocumentFragment();
-    artworks.filter(art => category === "all" || art.category === category).forEach(art => {
+    const selection = artworks.filter(art => category === "all" || art.category === category);
+    counter.textContent = selection.length + (selection.length === 1 ? " œuvre" : " œuvres");
+    selection.forEach(art => {
       const card = document.createElement("article");
       card.className = "art-card";
       const thumb = document.createElement("button");
@@ -57,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const link = textElement("a", "Demander la disponibilité", "art-contact");
       link.href = inquiry(art);
       link.setAttribute("aria-label", "Demander la disponibilité de " + art.title);
-      info.append(textElement("h3", art.title), textElement("p", art.category, "art-category"),
+      info.append(textElement("p", art.category, "eyebrow art-category"), textElement("h3", art.title),
         textElement("p", art.description, "art-desc"), link);
       card.append(thumb, info);
       fragment.append(card);
